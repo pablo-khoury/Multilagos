@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111F24" />
+    <title>Plano de Tranquilidade Financeira</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="brand-bar" aria-label="Planejamento Financeiro">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>PLANEJAMENTO FINANCEIRO NA PRÁTICA</span>
+      </header>
+
+      <section id="mapa" class="screen" aria-labelledby="mapa-title">
+        <div class="eyebrow">ETAPA 1 DE 2</div>
+        <h1 id="mapa-title">Meu Mapa de<br /><em>Custo de Vida</em></h1>
+        <p class="intro">Em poucos minutos, tenha uma estimativa do valor essencial para manter sua rotina mensal.</p>
+        <p class="privacy-note">Seus dados ficam neste aparelho. Nada é enviado à empresa ou usado para contato.</p>
+
+        <form id="budget-form" novalidate>
+          <section class="form-card">
+            <h2>1. Quanto entra por mês?</h2>
+            <p class="helper">Use valores aproximados e líquidos, isto é, o que realmente fica disponível.</p>
+            <div class="field-grid">
+              <label>Salário líquido<input data-group="income" data-label="Salário líquido" inputmode="decimal" placeholder="R$ 0,00" /></label>
+              <label>Renda extra / comissão<input data-group="income" data-label="Renda extra / comissão" inputmode="decimal" placeholder="R$ 0,00" /></label>
+              <label>Outras rendas da casa<input data-group="income" data-label="Outras rendas da casa" inputmode="decimal" placeholder="R$ 0,00" /></label>
+            </div>
+          </section>
+
+          <section class="form-card">
+            <h2>2. Quanto custa o essencial?</h2>
+            <p class="helper">Preencha o que fizer parte da sua realidade. A ferramenta soma cada categoria para você.</p>
+            <div id="expense-categories"></div>
+          </section>
+
+          <button class="button button-primary" type="submit">Ver meu resultado <span aria-hidden="true">→</span></button>
+        </form>
+
+        <section id="budget-result" class="result-card hidden" aria-live="polite">
+          <div class="result-label">SEU CUSTO ESSENCIAL ESTIMADO</div>
+          <strong id="essential-total">R$ 0,00</strong>
+          <div id="monthly-summary" class="monthly-summary" aria-label="Resumo de receitas e despesas"></div>
+          <div class="visual-summary">
+            <div id="expense-chart" class="expense-chart" aria-label="Gastos essenciais por categoria"></div>
+            <div class="wheel-panel">
+              <h2>Minha Roda Financeira</h2>
+              <p>Quanto maior a área, maior o peso daquela categoria no seu custo essencial.</p>
+              <div id="finance-wheel" class="finance-wheel" aria-label="Roda financeira por categoria"></div>
+            </div>
+          </div>
+          <p class="result-tip">Este é o número que servirá de base para construir sua reserva de emergência.</p>
+          <div class="result-actions">
+            <button id="download-budget" class="button button-outline" type="button">Baixar meu Mapa em PDF</button>
+            <button id="continue-route" class="button button-primary" type="button">Continuar para minha Rota <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+      </section>
+
+      <section id="rota" class="screen hidden" aria-labelledby="rota-title">
+        <button id="back-map" class="text-button" type="button">← Voltar ao Mapa de Custo de Vida</button>
+        <div class="eyebrow">ETAPA 2 DE 2</div>
+        <h1 id="rota-title">Minha Rota para<br /><em>a Reserva</em></h1>
+        <p class="intro">Agora transforme sua estimativa em um plano simples para os próximos 12 meses.</p>
+
+        <form id="reserve-form" novalidate>
+          <section class="form-card">
+            <h2>Meu ponto de partida</h2>
+            <div class="field-grid">
+              <label>Meu custo essencial mensal<input id="life-cost" inputmode="decimal" placeholder="R$ 0,00" /></label>
+              <label>Quanto já tenho reservado para emergências?<input id="current-reserve" inputmode="decimal" placeholder="R$ 0,00" /></label>
+              <label>Quanto consigo guardar por mês?<input id="monthly-contribution" inputmode="decimal" placeholder="R$ 0,00" /></label>
+              <label>Data da minha primeira aplicação<input id="start-date" type="date" /></label>
+            </div>
+          </section>
+
+          <section class="form-card">
+            <h2>Minha primeira meta</h2>
+            <p class="helper">Começar pequeno também é começar. Escolha uma primeira vitória que faça sentido para você.</p>
+            <div class="goal-options" role="radiogroup" aria-label="Primeira meta de reserva">
+              <label><input type="radio" name="goal" value="500" checked /> R$ 500</label>
+              <label><input type="radio" name="goal" value="1000" /> R$ 1.000</label>
+              <label><input type="radio" name="goal" value="custom" /> Outro valor</label>
+            </div>
+            <label id="custom-goal-wrap" class="hidden">Minha meta personalizada<input id="custom-goal" inputmode="decimal" placeholder="R$ 0,00" /></label>
+          </section>
+
+          <button class="button button-primary" type="submit">Criar minha Rota de Reserva <span aria-hidden="true">→</span></button>
+        </form>
+
+        <section id="reserve-result" class="result-card hidden" aria-live="polite">
+          <div class="result-label">EM 12 MESES, VOCÊ PODERÁ TER</div>
+          <strong id="twelve-total">R$ 0,00</strong>
+          <p id="goal-text"></p>
+          <div class="milestones" id="milestones"></div>
+          <div class="projection-wrap">
+            <h2>Minha projeção</h2>
+            <table>
+              <thead><tr><th>Mês</th><th>Aporte</th><th>Acumulado</th></tr></thead>
+              <tbody id="projection-body"></tbody>
+            </table>
+          </div>
+          <p class="result-tip">Projeção sem rendimento, baseada apenas na consistência dos seus aportes mensais.</p>
+          <button id="download-reserve" class="button button-primary" type="button">Baixar minha Rota em PDF</button>
+        </section>
+      </section>
+    </main>
+
+    <footer>Uma ferramenta de reflexão e planejamento. Os valores são estimativas.</footer>
+    <script src="app.js?v=20261216-2"></script>
+  </body>
+</html>
