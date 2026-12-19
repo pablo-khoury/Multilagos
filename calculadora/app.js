@@ -8,7 +8,8 @@
     { name: 'Alimentação', items: ['Mercado e feira', 'Padaria', 'Lanches e restaurante', 'Outras despesas de alimentação'] },
     { name: 'Transporte', items: ['Passagens e transporte público', 'Combustível', 'Aplicativos de transporte', 'Manutenção, seguro ou parcela do veículo'] },
     { name: 'Saúde', items: ['Plano de saúde', 'Medicamentos', 'Consultas, exames ou terapias', 'Outros cuidados essenciais'] },
-    { name: 'Filhos e educação', items: ['Escola ou creche', 'Material, uniforme e atividades', 'Pensão', 'Outras despesas dos filhos'] },
+    { name: 'Filhos', items: ['Escola ou creche', 'Material, uniforme e atividades', 'Pensão', 'Outras despesas dos filhos'] },
+    { name: 'Educação', items: ['Faculdade ou pós-graduação', 'Cursos e capacitações', 'Livros e materiais didáticos', 'Outras despesas com educação'] },
     { name: 'Parcelas obrigatórias', items: ['Empréstimos ou financiamentos', 'Cartão de crédito parcelado', 'Acordos e negociações', 'Outras parcelas obrigatórias'] },
     { name: 'Outros essenciais', items: ['Higiene e cuidados pessoais', 'Seguros', 'Roupas ou itens indispensáveis', 'Outras despesas necessárias'] }
   ];
@@ -139,7 +140,7 @@
     if (stroke) content.push(`${fill} rg ${stroke} RG ${path} B`); else content.push(`${fill} rg ${path} f`);
   }
   function pdfRadar(content, categories, cx, cy, radius) {
-    const names = ['Casa', 'Alimentacao', 'Transporte', 'Saude', 'Filhos', 'Parcelas', 'Outros'];
+    const names = ['Casa', 'Alimentacao', 'Transporte', 'Saude', 'Filhos', 'Educacao', 'Parcelas', 'Outros'];
     const count = categories.length; const maximum = Math.max(...categories.map((category) => category.total), 1);
     const point = (index, scale) => { const angle = -Math.PI / 2 + Math.PI * 2 * index / count; return [Number((cx + Math.cos(angle) * radius * scale).toFixed(1)), Number((cy + Math.sin(angle) * radius * scale).toFixed(1))]; };
     [1, .66, .33].forEach((scale) => polygon(content, categories.map((_, index) => point(index, scale)), '1 1 1', '0.741 0.765 0.78'));
